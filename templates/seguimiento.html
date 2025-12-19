@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seguimiento de Envío</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="../static/js/script.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">Transportes<span>LEONARDO</span></div>
+      <nav class="menu-carousel">
+        <button class="menu-btn left">‹</button>
+
+        <ul class="menu-track">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="precios.html">Precios</a></li>
+          <li><a href="seguimiento.html">Seguimiento</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+
+        <button class="menu-btn right">›</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-slider">
+    <div class="slider-track">
+      <div class="slide">
+        <img src="Seguimiento.png" alt="Transporte 1">
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Seguimiento en tiempo real</h1>
+        <div class="info">
+            <p><strong>Número de guía:</strong> TRK12345678</p>
+            <p><strong>Estado:</strong> En tránsito</p>
+            <p><strong>Origen:</strong> Ciudad A</p>
+            <p><strong>Destino:</strong> Ciudad B</p>
+        </div>
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary">Obtener cotización</a>
+          <a href="#" class="btn-secondary">Conoce más</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div id="map"></div>
+        <img src="logistics-image.jpg" alt="Trabajador de entrega con paquetes">
+      </div>
+    </div>
+  </section>
+
+
+    </div>
+  </section>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([19.4326, -99.1332], 6); // Ciudad de México
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const marker = L.marker([19.4326, -99.1332]).addTo(map)
+      .bindPopup('Camión en ruta')
+      .openPopup();
+  </script>
+</body>
+
+<footer class="bg-dark text-white py-4">
+  <div class="container text-center">
+    <p>&copy; 2026 TransportesLeonardo. All rights reserved.</p>
+  </div>
+</footer>
+</html>
